@@ -1,6 +1,6 @@
 ---
-title: changes
-date: 2026-10-13
+title: Current thoughts on coffee
+date: 2026-12-02
 enableToc: true
 tags:
   - coffee
