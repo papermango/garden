@@ -1,3 +1,113 @@
 @use "./variables.scss" as *;
 
 // put your custom CSS here!
+
+// Material Symbols icon overrides. These rules are unlayered, so they take
+// precedence over Quartz component/plugin styles in the quartz-base layer.
+
+// 1. Dark-mode toggle
+.darkmode > svg {
+  display: none;
+}
+
+.darkmode::before {
+  content: "light_mode";
+  position: absolute;
+  top: calc(50% - 10px);
+  left: 0;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Material Symbols Outlined";
+  font-size: 20px;
+  line-height: 1;
+  color: var(--darkgray);
+  pointer-events: none;
+}
+
+:root[saved-theme="dark"] .darkmode::before {
+  content: "dark_mode";
+}
+
+// 2. Reader-mode toggle
+.readermode > svg {
+  display: none;
+}
+
+.readermode::before {
+  content: "auto_stories";
+  position: absolute;
+  top: calc(50% - 10px);
+  left: 0;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Material Symbols Outlined";
+  font-size: 20px;
+  line-height: 1;
+  color: var(--darkgray);
+  pointer-events: none;
+}
+
+// 3. Title permalink icon
+.article-title.title-copy-link > .title-copy-icon {
+  display: none;
+}
+
+.article-title.title-copy-link::after {
+  content: "link";
+  position: absolute;
+  right: 0.25rem;
+  top: 0.5em;
+  font-family: "Material Symbols Outlined";
+  font-size: 0.8em;
+  line-height: 1;
+  color: currentColor;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+}
+
+.article-title.title-copy-link:hover::after,
+.article-title.title-copy-link:focus-visible::after {
+  opacity: 1;
+}
+
+// 4. Callout icons
+.callout {
+  --callout-icon-note: "sticky_note_2";
+  --callout-icon-abstract: "content_paste";
+  --callout-icon-info: "info";
+  --callout-icon-todo: "check_circle";
+  --callout-icon-tip: "lightbulb";
+  --callout-icon-success: "task_alt";
+  --callout-icon-question: "help";
+  --callout-icon-warning: "warning";
+  --callout-icon-failure: "cancel";
+  --callout-icon-danger: "bolt";
+  --callout-icon-bug: "bug_report";
+  --callout-icon-example: "list";
+  --callout-icon-quote: "format_quote";
+  --callout-icon-fold: "keyboard_arrow_down";
+}
+
+.callout-title {
+  .callout-icon,
+  .fold-callout-icon {
+    background: none;
+    mask: none;
+    font-family: "Material Symbols Outlined";
+    font-size: var(--icon-size);
+    line-height: 1;
+    color: var(--color);
+  }
+
+  .callout-icon::before,
+  .fold-callout-icon::before {
+    content: var(--callout-icon);
+  }
+}
