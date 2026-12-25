@@ -1,10 +1,12 @@
 ---
 title: My dripper collection
+permalink: my-dripper-collection
 date: 2026-10-14
 enableToc: true
 tags:
   - coffee
   - collection
+
 ---
 Over the years, I've built up a frankly ridiculous collection of drippers all dedicated to making pour-over coffee. I'll write about each of them eventually. For now, here's a table. Inactive drippers are ones I've stopped using for whatever reason.
 

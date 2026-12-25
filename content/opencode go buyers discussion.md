@@ -1,10 +1,12 @@
 ---
 title: Picking (and paying for) an AI model
+permalink: picking-and-paying-for-an-ai-model
 date: 2026-12-24
 enableToc: true
 tags:
   - AI
   - coding
+
 ---
 Against my good sense and judgement, I have finally crumbled and started paying for AI. After a long period of shopping around, I ultimately went with OpenCode Go for two reasons:
 - \$10/month is within my budget and my expected use. No use paying \$20 if I'm not trying to build whole apps from the ground up.

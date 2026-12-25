@@ -1,9 +1,11 @@
 ---
 title: Crochet notes
+permalink: crochet-notes
 date: 2026-09-29
 tags:
   - crochet
   - art
+
 ---
 I got into crochet doing amigurumi, which is just using single crochet to build up 3d objects. It's fascinating that you can embed structural memory into yarn with just stitchwork and build complex 3D designs. Right now I just make the occasional tiny plushie, but eventually, I will be making [topological crochet](https://en.wikipedia.org/wiki/Crocheting_Adventures_with_Hyperbolic_Planes) based off Daina Taimiņa's book as well as any [other](https://arxiv.org/html/2508.10597v1) [sources](https://ncartmuseum.org/wp-content/uploads/2021/10/Reef-How-To-FINAL2020-copy-1.pdf) I can find. My notes on that work will go here.
 
