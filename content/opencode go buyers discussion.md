@@ -105,7 +105,7 @@ I chose a representative set of models and had SubQ Savant[^6] work through the 
 
 [^6]: Impressive model, but quite slow.
 
-I've bolded the models that could be the orchestrator models, and italicized the models that could be the build subagents. DeepSeek is the only lab who got into both categories.
+I've bolded the models that could be the orchestrator models, and italicized the models that could be the build subagents. DeepSeek is the only lab who got into both categories[^7].
 
 Honestly, I thought this'd be a slam dunk for DeepSeek, but it's actually more complicated than that. DeepSeek v4.1 Flash is still the straightforwardly best build model, but Muse Ember gives it a good run for its money price-wise, and Hy4 is actually significantly cheaper, although it has basically no reputation to speak of from a quality standpoint. On the orchestrator side, it's even more confusing, and honestly pretty bad: if not for GLM-5.3 having an insane volume discount, there's not a whole lot on offer. DeepSeek V4 Pro is pretty expensive, Kimi K3.1 Pro is worse, and we don't have access to proven American models like Neon or Opus. If GLM-5.3 wasn't super cheap, DeepSeek V4 Pro is the only orchestrator model worth using.
 
@@ -115,3 +115,5 @@ There are three other models here that aren't marked as either option. An earlie
 **GLM 5.3 for orchestration, DeepSeek v4.1 Flash for building.**
 
 This is as of late Dec 2026; this very well could be outdated in a month! But that's the fun of keeping up with AI.
+
+[^7]: These numbers are specifically their off-peak prices. Peak prices are double: these times are 7-10PM and 12-4AM CST, which I don't think I'll ever realistically bump into. If that's a worry, though, it does change the rec from DeepSeek v4.1 Flash to Muse Ember.
