@@ -209,6 +209,8 @@ plugins:
       position: right
       priority: 50
   - source: "@quartz-community/article-title"
+    enabled: false
+  - source: "./quartz-local/title-link"
     enabled: true
     layout:
       position: beforeBody
