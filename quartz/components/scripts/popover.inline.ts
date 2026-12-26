@@ -2,15 +2,26 @@ import { computePosition, flip, inline, shift } from "@floating-ui/dom"
 import { normalizeRelativeURLs } from "../../util/path"
 import { fetchCanonical } from "./util"
 
-const p = new DOMParser()
+const p = typeof DOMParser === "undefined" ? null : new DOMParser()
 let activeAnchor: HTMLAnchorElement | null = null
+
+export function getFootnoteTargetId(hash: string): string | null {
+  if (!hash.startsWith("#")) return null
+
+  try {
+    const id = decodeURIComponent(hash.slice(1))
+    return id.length > 0 ? id : null
+  } catch {
+    return null
+  }
+}
 
 async function mouseEnterHandler(
   this: HTMLAnchorElement,
   { clientX, clientY }: { clientX: number; clientY: number },
 ) {
   const link = (activeAnchor = this)
-  if (link.dataset.noPopover === "true") {
+  if (link.dataset.noPopover === "true" || link.hasAttribute("data-footnote-backref")) {
     return
   }
 
@@ -24,15 +35,15 @@ async function mouseEnterHandler(
     })
   }
 
-  function showPopover(popoverElement: HTMLElement) {
+  function showPopover(popoverElement: HTMLElement, anchorHash = "") {
     clearActivePopover()
     popoverElement.classList.add("active-popover")
     setPosition(popoverElement as HTMLElement)
 
-    if (hash !== "") {
+    if (anchorHash !== "") {
       const inner = popoverElement.querySelector(".popover-inner") as HTMLElement | null
       if (inner) {
-        const targetAnchor = `#popover-internal-${hash.slice(1)}`
+        const targetAnchor = `#popover-internal-${anchorHash.slice(1)}`
         const heading = inner.querySelector(targetAnchor) as HTMLElement | null
         if (heading) {
           // leave ~12px of buffer when scrolling to a heading
@@ -40,6 +51,40 @@ async function mouseEnterHandler(
         }
       }
     }
+  }
+
+  if (link.hasAttribute("data-footnote-ref")) {
+    const footnoteId = getFootnoteTargetId(link.hash)
+    const footnote = footnoteId ? document.getElementById(footnoteId) : null
+    if (!footnote) return
+
+    const popoverId = `popover-footnote-${footnoteId}`
+    const existingPopover = document.getElementById(popoverId)
+    if (existingPopover) {
+      showPopover(existingPopover)
+      return
+    }
+
+    const popoverElement = document.createElement("div")
+    popoverElement.id = popoverId
+    popoverElement.classList.add("popover", "footnote-popover")
+    const popoverInner = document.createElement("div")
+    popoverInner.classList.add("popover-inner")
+    popoverElement.appendChild(popoverInner)
+
+    const footnoteContent = footnote.cloneNode(true) as HTMLElement
+    footnoteContent
+      .querySelectorAll("[data-footnote-backref]")
+      .forEach((backref) => backref.remove())
+    while (footnoteContent.firstChild) {
+      popoverInner.appendChild(footnoteContent.firstChild)
+    }
+
+    document.body.appendChild(popoverElement)
+    if (activeAnchor !== this) return
+
+    showPopover(popoverElement)
+    return
   }
 
   const targetUrl = new URL(link.href)
@@ -51,7 +96,7 @@ async function mouseEnterHandler(
 
   // dont refetch if there's already a popover
   if (!!document.getElementById(popoverId)) {
-    showPopover(prevPopoverElement as HTMLElement)
+    showPopover(prevPopoverElement as HTMLElement, hash)
     return
   }
 
@@ -94,7 +139,7 @@ async function mouseEnterHandler(
       break
     default:
       const contents = await response.text()
-      const html = p.parseFromString(contents, "text/html")
+      const html = p!.parseFromString(contents, "text/html")
       normalizeRelativeURLs(html, targetUrl)
       // prepend all IDs inside popovers to prevent duplicates
       html.querySelectorAll("[id]").forEach((el) => {
@@ -116,7 +161,7 @@ async function mouseEnterHandler(
     return
   }
 
-  showPopover(popoverElement)
+  showPopover(popoverElement, hash)
 }
 
 function clearActivePopover() {
@@ -137,5 +182,7 @@ function setupPopovers() {
   }
 }
 
-document.addEventListener("nav", setupPopovers)
-document.addEventListener("render", setupPopovers)
+if (typeof document !== "undefined") {
+  document.addEventListener("nav", setupPopovers)
+  document.addEventListener("render", setupPopovers)
+}

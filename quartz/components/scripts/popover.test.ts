@@ -1,5 +1,6 @@
 import test, { describe } from "node:test"
 import assert from "node:assert"
+import { getFootnoteTargetId } from "./popover.inline"
 
 type ScrollArg = { top: number; behavior?: ScrollBehavior }
 type FakeHeading = { offsetTop: number }
@@ -132,6 +133,23 @@ describe("showPopover on cache-hit with hash", () => {
     await fixedShowPopover(popoverElement, "#a-b", async () => {})
 
     assert.deepStrictEqual(inner._selectorsQueried, ["#popover-internal-a-b"])
+  })
+})
+
+describe("getFootnoteTargetId", () => {
+  test("extracts a footnote id from the link hash", () => {
+    assert.strictEqual(getFootnoteTargetId("#user-content-fn-1"), "user-content-fn-1")
+  })
+
+  test("decodes percent-encoded footnote ids", () => {
+    assert.strictEqual(getFootnoteTargetId("#user-content-fn-a%20b"), "user-content-fn-a b")
+  })
+
+  test("ignores missing, empty, or malformed hashes", () => {
+    assert.strictEqual(getFootnoteTargetId(""), null)
+    assert.strictEqual(getFootnoteTargetId("#"), null)
+    assert.strictEqual(getFootnoteTargetId("user-content-fn-1"), null)
+    assert.strictEqual(getFootnoteTargetId("#bad%escape"), null)
   })
 })
 
