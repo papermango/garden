@@ -58,8 +58,7 @@ layout:
     folder:
       exclude:
         - reader-mode
-      # this is what hides graph mode
-      # for tags/folders, the shown items don't count, so there's nothing to see in graph mode anyways
+      # right: [] clears out the right position for this page type
       positions:
         right: []
     tag:
@@ -119,8 +118,9 @@ plugins:
     enabled: true
     order: 50
     layout:
-      position: right
-      priority: 30
+      position: left
+      priority: 50
+      condition: not-index # only show on non-index pages
   - source: "@quartz-community/crawl-links"
     enabled: true
     options:
@@ -185,6 +185,9 @@ plugins:
     layout:
       position: left
       priority: 50
+      condition: is-index
+      options:
+        folderDefaultState: open
   - source: "@quartz-community/graph"
     enabled: true
     layout:
@@ -301,10 +304,6 @@ plugins:
       position: beforeBody
       priority: 15
       display: all
-  - source: github:quartz-community/tui
-    enabled: true
-    options: {}
-    order: 50
   - source: github:satche/quartz-navbar
     enabled: false
     options:
