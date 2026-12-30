@@ -1,0 +1,30 @@
+{
+  "name": "navigation-graph",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "exports": {
+    ".": "./dist/index.js",
+    "./components": "./dist/components/index.js",
+    "./package.json": "./package.json"
+  },
+  "peerDependencies": {
+    "preact": "^10.0.0",
+    "@quartz-community/graph": "^1.0.0"
+  },
+  "quartz": {
+    "name": "navigation-graph",
+    "displayName": "Navigation Graph",
+    "category": "component",
+    "version": "1.0.0",
+    "quartzVersion": ">=5.0.0",
+    "defaultEnabled": true,
+    "components": {
+      "NavigationGraph": {
+        "displayName": "Navigation Graph",
+        "defaultPosition": "header",
+        "defaultPriority": 40
+      }
+    }
+  }
+}
